@@ -1,1213 +1,297 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DSE BAFS 企會財題庫</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BAFS Exam</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            min-height: 100vh;
-            color: #fff;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        header {
-            text-align: center;
-            padding: 40px 0;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            border-radius: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        header p {
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
-        .tabs {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-        .tab-btn {
-            padding: 15px 30px;
-            background: rgba(255,255,255,0.1);
-            border: none;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .tab-btn:hover, .tab-btn.active {
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        .section {
-            background: rgba(255,255,255,0.05);
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 20px;
-        }
-        .section h2 {
-            color: #667eea;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #667eea;
-        }
-        .papers-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 15px;
-        }
-        .paper-year {
-            background: rgba(255,255,255,0.1);
-            border-radius: 10px;
-            padding: 20px;
-        }
-        .paper-year h3 {
-            color: #764ba2;
-            margin-bottom: 15px;
-            font-size: 1.3em;
-        }
-        .paper-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .paper-link {
-            display: inline-block;
-            padding: 8px 16px;
-            background: rgba(102,126,234,0.3);
-            border-radius: 5px;
-            color: #fff;
-            text-decoration: none;
-            transition: all 0.3s;
-            font-size: 0.9em;
-        }
-        .paper-link:hover {
-            background: rgba(102,126,234,0.6);
-            transform: translateY(-2px);
-        }
-        .paper-link.ans {
-            background: rgba(118,75,162,0.4);
-        }
-        .topic-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        .topic-card {
-            background: rgba(255,255,255,0.08);
-            border-radius: 12px;
-            padding: 20px;
-        }
-        .topic-card h3 {
-            color: #764ba2;
-            margin-bottom: 15px;
-        }
-        .topic-card a {
-            display: block;
-            padding: 8px 0;
-            color: #a0a0a0;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s;
-        }
-        .topic-card a:hover {
-            color: #667eea;
-            padding-left: 10px;
-        }
-        footer {
-            text-align: center;
-            padding: 30px;
-            opacity: 0.6;
-            font-size: 0.9em;
-        }
-        .lang-toggle {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .lang-btn {
-            padding: 8px 20px;
-            background: rgba(255,255,255,0.1);
-            border: none;
-            border-radius: 5px;
-            color: #fff;
-            cursor: pointer;
-        }
-        .lang-btn.active {
-            background: #667eea;
-        }
-        .quiz-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .quiz-nav {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-        .topic-select {
-            padding: 12px 24px;
-            background: rgba(255,255,255,0.1);
-            border: 2px solid rgba(255,255,255,0.2);
-            border-radius: 10px;
-            color: #fff;
-            font-size: 1em;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .topic-select:hover, .topic-select.active {
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            border-color: transparent;
-        }
-        .quiz-question {
-            background: rgba(255,255,255,0.08);
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 20px;
-        }
-        .quiz-question h3 {
-            color: #fff;
-            margin-bottom: 20px;
-            font-size: 1.2em;
-        }
-        .quiz-question h3 .q-num {
-            color: #764ba2;
-            margin-right: 10px;
-        }
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .option {
-            display: flex;
-            align-items: center;
-            padding: 15px 20px;
-            background: rgba(255,255,255,0.05);
-            border: 2px solid rgba(255,255,255,0.1);
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .option:hover {
-            background: rgba(102,126,234,0.2);
-            border-color: rgba(102,126,234,0.5);
-        }
-        .option.selected {
-            background: rgba(102,126,234,0.3);
-            border-color: #667eea;
-        }
-        .option.correct {
-            background: rgba(76, 175, 80, 0.3);
-            border-color: #4caf50;
-        }
-        .option.wrong {
-            background: rgba(244, 67, 54, 0.3);
-            border-color: #f44336;
-        }
-        .option .opt-letter {
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            margin-right: 15px;
-            font-weight: bold;
-        }
-        .quiz-result {
-            text-align: center;
-            padding: 30px;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            border-radius: 15px;
-            margin-top: 30px;
-        }
-        .quiz-result h2 {
-            margin-bottom: 15px;
-        }
-        .quiz-result .score {
-            font-size: 3em;
-            font-weight: bold;
-        }
-        .btn-restart {
-            margin-top: 20px;
-            padding: 15px 40px;
-            background: #fff;
-            border: none;
-            border-radius: 10px;
-            color: #667eea;
-            font-size: 1.1em;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .btn-restart:hover {
-            transform: scale(1.05);
-        }
-        .progress-bar {
-            height: 6px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 3px;
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            transition: width 0.3s;
-        }
-        @media (max-width: 768px) {
-            header h1 { font-size: 1.8em; }
-            .tabs { gap: 5px; }
-            .tab-btn { padding: 10px 20px; font-size: 1em; }
-            .quiz-nav { gap: 10px; }
-            .topic-select { padding: 10px 15px; font-size: 0.9em; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 10px; }
+        .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; margin-bottom: 15px; font-size: 1.5em; }
+        .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .box { border: 2px solid #ddd; border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .box:hover { border-color: #1e3c72; background: #f0f4ff; }
+        .box-icon { font-size: 2.5em; margin-bottom: 8px; }
+        .box-title { font-size: 1.1em; font-weight: bold; color: #333; margin-bottom: 5px; }
+        .hidden { display: none; }
+        .qnum { color: #666; margin: 10px 0; font-size: 1em; }
+        .question { font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #333; line-height: 1.5; }
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .opt { padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-size: 0.95em; }
+        .opt:hover { border-color: #1e3c72; background: #f0f4ff; }
+        .opt.correct { background: #dcfce7; border-color: #22c55e; color: #166534; }
+        .opt.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .opt-letter { font-weight: bold; min-width: 20px; }
+        .opt-text { flex: 1; }
+        .feedback { padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin-top: 12px; font-size: 0.95em; }
+        .feedback.correct { background: #dcfce7; color: #22c55e; }
+        .feedback.wrong { background: #fee2e2; color: #ef4444; }
+        .btn-group { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; background: #1e3c72; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.95em; transition: all 0.3s; }
+        .btn:hover { background: #2a5298; }
+        .btn-back { background: #e0e0e0; color: #333; }
+        .btn-back:hover { background: #ccc; }
+        .result { text-align: center; }
+        .score { font-size: 3em; font-weight: bold; background: linear-gradient(135deg, #1e3c72, #2a5298); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .score-detail { color: #666; font-size: 1.1em; margin: 15px 0; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold; color: white; margin-bottom: 15px; }
+        .badge-be { background: #3b82f6; }
+        .badge-im { background: #10b981; }
+        .badge-pfm { background: #f59e0b; }
+        @media (min-width: 600px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .card { padding: 30px; }
+            h1 { font-size: 2em; }
+            .question { font-size: 1.2em; }
+            .opt { padding: 15px 20px; font-size: 1em; }
+            .btn { padding: 12px 24px; font-size: 1em; }
+            .score { font-size: 4em; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>DSE BAFS 企會財題庫</h1>
-            <p>企業、會計與財務概論 Past Papers 2012-2025</p>
-        </header>
-
-        <div class="tabs">
-            <button class="tab-btn active" onclick="showTab('by-year')">按年份</button>
-            <button class="tab-btn" onclick="showTab('by-topic')">按課題</button>
-            <button class="tab-btn" onclick="showTab('quiz')">測驗</button>
-        </div>
-
-        <!-- 按年份 By Year -->
-        <div id="by-year" class="tab-content active">
-            <div class="section">
-                <h2>英文卷 English</h2>
-                <div class="papers-grid">
-                    <div class="paper-year">
-                        <h3>2025 Sample Paper</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2025SamplePaperp1beng.pdf" class="paper-link" target="_blank">Paper 1b</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2025Samplep1aeng.pdf" class="paper-link" target="_blank">Paper 1a</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2025Samplep2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2025SamplePaperp2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2023</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2023p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2023p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2022</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2022p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2022p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2022p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2021</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2021p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2021p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2021p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2021anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2020</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2020p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2020p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2020p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2020anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2019</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2019p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2019p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2019p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2019anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2018</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2018p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2018p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2018p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2018anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2017</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2017p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2017p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2017p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2017anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2016</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2016p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2016p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2016p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2016anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2015</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2015p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2015p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2015p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2015anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2014</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2014p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2014p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2014p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2014anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2013</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2013p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2013p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2013p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2013anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2012</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2012p1eng.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2012p2aeng.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2012p2beng.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/2012anseng.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>Practice Paper</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/Practice%20Paper/bafsengppp1.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/Practice%20Paper/bafsengppp2a.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/Practice%20Paper/bafsengppp2b.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/Practice%20Paper/bafsengppans.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>Sample Paper</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/Sample%20Paper/bafsengspp1.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/Sample%20Paper/bafsengspp2a.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/Sample%20Paper/bafsengspp2b.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Eng%20/Sample%20Paper/bafsengspans.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <h2>中文卷 Chinese</h2>
-                <div class="papers-grid">
-                    <div class="paper-year">
-                        <h3>2025 Sample Paper</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/2025%20Sample%20Paper/bafssp2025p1achin.pdf" class="paper-link" target="_blank">Paper 1a</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/2025%20Sample%20Paper/bafssp2025p1bchin.pdf" class="paper-link" target="_blank">Paper 1b</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/2025%20Sample%20Paper/bafssp2025p2achin.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/2025%20Sample%20Paper/bafssp2025p2bchin.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2022</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2022p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2021</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2021p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2021p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2021p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2021anschi.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2020</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2020p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2020p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2020p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2020anschi.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2019</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2019p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2019p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2019p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2019anschi.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2018</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2018p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2018p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2018p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2018anschi.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2017</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2017p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2017p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2017p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2017anschi.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2016</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2016p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2016p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2016p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2016anschi.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2015</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2015p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2015p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2015p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2015anschi.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2014</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2014p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2014p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2014p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2014anschi.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2013</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2013p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2013p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2013p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2013anschi.pdf" class="paper-link ans" target="_blank">Answer</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>2012</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2012p1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2012p2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2012p2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/bafs2012anschi.pdf" class="paper-link ans" target="_blank">答案</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>練習卷 Practice Paper</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/Practice%20Paper/bafsppp1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/Practice%20Paper/bafsppp2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/Practice%20Paper/bafsppp2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/Practice%20Paper/bafsppanschi.pdf" class="paper-link ans" target="_blank">答案</a>
-                        </div>
-                    </div>
-                    <div class="paper-year">
-                        <h3>樣本卷 Sample Paper</h3>
-                        <div class="paper-links">
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/Sample%20Paper/bafsspp1chi.pdf" class="paper-link" target="_blank">Paper 1</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/Sample%20Paper/bafsspp2achi.pdf" class="paper-link" target="_blank">Paper 2A</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/Sample%20Paper/bafsspp2bchi.pdf" class="paper-link" target="_blank">Paper 2B</a>
-                            <a href="https://dse247.com/wp-content/uploads/storage/BAFS/DSE%20PP%20Chi/Sample%20Paper/bafsspanschi.pdf" class="paper-link ans" target="_blank">答案</a>
-                        </div>
-                    </div>
-                </div>
+        <div class="card" id="home">
+            <h1>BAFS Exam</h1>
+            <div class="grid">
+                <div class="box" onclick="go('be')"><div class="box-icon">🏢</div><div class="box-title">Business Environment</div>24 questions</div>
+                <div class="box" onclick="go('im')"><div class="box-icon">⚙️</div><div class="box-title">Introduction to Management</div>24 questions</div>
+                <div class="box" onclick="go('pfm')"><div class="box-icon">💰</div><div class="box-title">Personal Financial Management</div>24 questions</div>
+                <div class="box" onclick="go('all')"><div class="box-icon">🎯</div><div class="box-title">All Subjects</div>72 questions</div>
             </div>
         </div>
-
-        <!-- 按課題 By Topic -->
-        <div id="by-topic" class="tab-content">
-            <div class="section">
-                <h2>卷一 Paper 1 - 商業+會計基礎</h2>
-                <div class="topic-list">
-                    <div class="topic-card">
-                        <h3>基礎個人理財 Personal Finance</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P1-Personal-finance-.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P1-Personal-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>香港營商環境 Business Environment</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P1-Business-Environment-MC.pdf" target="_blank">English MC</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P1%E9%A6%99%E6%B8%AF%E7%9A%84%E7%87%9F%E5%95%86%E7%92%B0%E5%A2%83-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>基礎管理學 Basics of Management</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P1-Basics-of-Management-MC.pdf" target="_blank">English MC</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>基礎會計 Introduction to Accounting</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P1-Introduction-to-accounting-2014-2021.pdf" target="_blank">English 2014-2021</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P1-Introduction-to-accounting-SP-2013.pdf" target="_blank">English SP-2013</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P1%E5%9F%BA%E7%A4%8E%E6%9C%83%E8%A8%88%EF%BC%8B%E7%AE%A1%E7%90%862014-2021-chi.pdf" target="_blank">中文 2014-2021</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P1%E5%9F%BA%E7%A4%8E%E6%9C%83%E8%A8%88%EF%BC%8B%E7%AE%A1%E7%90%86SP-2013-chi.pdf" target="_blank">中文 SP-2013</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <h2>卷二甲 Paper 2A - 會計 Module</h2>
-                <div class="topic-list">
-                    <div class="topic-card">
-                        <h3>原始分錄帳簿 Books of Original Entry</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-books-of-original-entry.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic-1%E5%8E%9F%E5%A7%8B%E5%88%86%E9%8C%84%E5%B8%B3%E8%96%84-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>期末調整 Period End Adjustments</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-period-end-adj-depreciation-disposal-bad-debts-valuation-of-inventory.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic2-%E6%9C%9F%E6%9C%AB%E8%AA%BF%E6%95%B4-%E5%A3%9E%E5%B8%B3%E8%88%87%E5%91%86%E5%B8%B3%E6%BA%96%E5%82%99-%E6%8A%98%E8%88%8A%E8%88%87%E8%AE%8A%E8%B3%A3-%E6%87%89%E8%A8%88%E9%A0%90%E4%BB%98%E9%80%B1%E6%95%B4-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>會計原則 Accounting Principles</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-General-Accepted-Accouting-Principles.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic3-%E6%9C%83%E8%A8%88%E5%8E%9F%E5%89%87-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>銀行往來調節表 Bank Reconciliation</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-Bank-reconciliation-statement.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic4-%E9%8A%80%E8%A1%8C%E5%BE%80%E4%BE%86%E8%AA%BF%E7%AF%80%E8%A1%A8-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>合夥會計 Partnership</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-Partnership.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic5-%E5%90%88%E5%A4%A5%E6%9C%83%E8%A8%88-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>有限公司 Limited Company</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-Limited-Company.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic6-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E6%9C%83%E8%A8%88-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>會計比率 Accounting Ratio</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-Acounting-Ratio.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic7-%E6%9C%83%E8%A8%88%E6%AF%94%E7%8E%87-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>不完整會計紀錄 Incomplete Record</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-Incomplete-Record.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic8-%E4%B8%8D%E5%AE%8C%E6%95%B4%E6%9C%83%E8%A8%88%E7%B4%80%E9%8C%84-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>錯誤更正 Correction of Error</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-Correction-of-error.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic9-%E9%8C%AF%E8%AA%A4%E6%9B%B4%E6%AD%A3-chi.pdf" target="_blank">中文</a>
-                    </div>
-                    <div class="topic-card">
-                        <h3>成本會計 Costing</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2A-Costing-accounting.pdf" target="_blank">English</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Chi/P2-Topic10-%E6%88%90%E6%9C%AC%E6%9C%83%E8%A8%88-chi.pdf" target="_blank">中文</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <h2>卷二乙 Paper 2B - 商業管理 Module</h2>
-                <div class="topic-list">
-                    <div class="topic-card">
-                        <h3>Business Management 全課題</h3>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2B-All.pdf" target="_blank">English All Topics</a>
-                        <a href="https://dse247.com/wp-content/uploads/storage/BAFS/By%20Topics%20Eng/P2B-case.pdf" target="_blank">English Case Study</a>
-                    </div>
-                </div>
-            </div>
+        <div class="card hidden" id="exam">
+            <button class="btn btn-back" onclick="home()">← Back</button>
+            <span class="badge" id="badge" style="margin-left:10px"></span>
+            <div class="qnum">Question <span id="n">1</span> of <span id="t">24</span></div>
+            <div class="question" id="q"></div>
+            <div class="options" id="opts"></div>
         </div>
-
-        <!-- Quiz Mode -->
-        <div id="quiz" class="tab-content">
-            <div class="quiz-container">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-                </div>
-
-                <div class="quiz-nav">
-                    <button class="topic-select active" onclick="startQuiz('p1')">Paper 1 MC</button>
-                    <button class="topic-select" onclick="startQuiz('accounting')">Accounting</button>
-                    <button class="topic-select" onclick="startQuiz('business')">Business Management</button>
-                </div>
-
-                <div id="quizContent"></div>
-            </div>
+        <div class="card hidden result" id="result">
+            <h1>Exam Complete!</h1>
+            <span class="badge" id="badge2"></span>
+            <div class="score" id="s"></div>
+            <div class="score-detail" id="d"></div>
+            <br>
+            <button class="btn" onclick="retry()">Try Again</button>
+            <button class="btn btn-back" onclick="home()">Home</button>
         </div>
-
-        <footer>
-            <p>資料來源: DSE247.com | 僅供學習用途</p>
-        </footer>
     </div>
-
     <script>
-        // Quiz Questions Database
-const quizData = {
-            p1: [
-                {
-                    q: "A Hong Kong company manufactures garments for local sale. Which is its main business environment factor?",
-                    options: ["A. Globalization trend", "B. Local market demand", "C. Technology development", "D. Exchange rate changes"],
-                    answer: 1
-                },
-                {
-                    q: "Which of the following is NOT a current asset?",
-                    options: ["A. Bank deposits", "B. Accounts receivable", "C. Plant and machinery", "D. Inventory"],
-                    answer: 2
-                },
-                {
-                    q: "A company's current ratio is 2:1. Current liabilities are $50,000. Current assets should be:",
-                    options: ["A. $25,000", "B. $50,000", "C. $100,000", "D. $200,000"],
-                    answer: 2
-                },
-                {
-                    q: "What is the best definition of personal financial planning?",
-                    options: ["A. Company's investment decisions", "B. Process of managing personal finances", "C. Bank's business", "D. Government's fiscal policy"],
-                    answer: 1
-                },
-                {
-                    q: "How many months of living expenses are recommended for an emergency fund?",
-                    options: ["A. 1 month", "B. 3 months", "C. 6 months", "D. 12 months"],
-                    answer: 1
-                },
-                {
-                    q: "Which of the following is NOT a factor in setting up distribution channels?",
-                    options: ["A. Product characteristics", "B. Target customers", "C. Number of competitors", "D. Production costs"],
-                    answer: 3
-                },
-                {
-                    q: "Which is a characteristic of a limited company?",
-                    options: ["A. Unlimited liability", "B. Company's debts are owner's debts", "C. Separate legal entity", "D. Owner has unlimited liability"],
-                    answer: 2
-                },
-                {
-                    q: "Which of the following is NOT a fixed cost?",
-                    options: ["A. Rent", "B. Manager's salary", "C. Direct labor cost", "D. Insurance"],
-                    answer: 2
-                },
-                {
-                    q: "What is the purpose of an Income Statement?",
-                    options: ["A. Show financial position", "B. Show operating results", "C. Show cash flow", "D. Show assets and liabilities"],
-                    answer: 1
-                },
-                {
-                    q: "Which inventory costing method gives higher profit during high inflation?",
-                    options: ["A. FIFO", "B. LIFO", "C. Weighted average", "D. Specific identification"],
-                    answer: 0
-                },
-                {
-                    q: "Which of the following is NOT on the Income Statement?",
-                    options: ["A. Revenue", "B. Cost of sales", "C. Bank deposits", "D. Net profit"],
-                    answer: 2
-                },
-                {
-                    q: "The Balance Sheet shows the financial position on:",
-                    options: ["A. Throughout the year", "B. A specific date", "C. An annual average", "D. No specific time"],
-                    answer: 1
-                },
-                {
-                    q: "The ratio of current assets to current liabilities is called:",
-                    options: ["A. Debt ratio", "B. Current ratio", "C. Quick ratio", "D. Operating ratio"],
-                    answer: 1
-                },
-                {
-                    q: "Which is a characteristic of a sole proprietorship?",
-                    options: ["A. Limited liability", "B. Double taxation", "C. Transferable shares", "D. Perpetual existence"],
-                    answer: 0
-                },
-                {
-                    q: "What is the minimum number of partners required in a partnership?",
-                    options: ["A. 1", "B. 2", "C. 3", "D. 5"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT a part of personal financial planning?",
-                    options: ["A. Budgeting", "B. Investment planning", "C. Tax planning", "D. Production planning"],
-                    answer: 3
-                },
-                {
-                    q: "Who benefits most during inflation?",
-                    options: ["A. Fixed income earners", "B. Borrowers", "C. Savers", "D. Retirees"],
-                    answer: 1
-                },
-                {
-                    q: "Which factor increases uncertainty in the business environment?",
-                    options: ["A. Stable policies", "B. Predictable economy", "C. Political instability", "D. Stable market demand"],
-                    answer: 2
-                },
-                {
-                    q: "Which is NOT a source of working capital?",
-                    options: ["A. Short-term bank loan", "B. Credit cards", "C. Long-term bonds", "D. Supplier credit"],
-                    answer: 2
-                },
-                {
-                    q: "When calculating quick ratio, which is NOT included?",
-                    options: ["A. Bank deposits", "B. Accounts receivable", "C. Inventory", "D. Cash"],
-                    answer: 2
-                },
-                {
-                    q: "What does 'Cash is King' mean?",
-                    options: ["A. Company should hold lots of cash", "B. Cash flow is vital for survival", "C. Only accept cash payments", "D. Avoid all credit"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT a factor in credit rating assessment?",
-                    options: ["A. Payment history", "B. Credit utilization", "C. Total assets", "D. Length of credit history"],
-                    answer: 2
-                },
-                {
-                    q: "The Linked Exchange Rate system between HK dollar and US dollar is called:",
-                    options: ["A. Floating exchange rate", "B. Fixed exchange rate", "C. Linked Exchange Rate", "D. Free floating"],
-                    answer: 2
-                },
-                {
-                    q: "Which is NOT a pillar industry of Hong Kong economy?",
-                    options: ["A. Financial services", "B. Tourism and retail", "C. Agriculture", "D. Trading and logistics"],
-                    answer: 2
-                },
-                {
-                    q: "Corporate social responsibility does NOT include:",
-                    options: ["A. Environmental protection", "B. Charitable giving", "C. Ignore environment for profit", "D. Employee welfare"],
-                    answer: 2
-                }
+        var qs = [], i = 0, ans = [], subj = '', data = {
+            be: [
+                {q: "Business refers to", o: ["The activity of producing, buying, selling or supplying goods or services for money", "Only manufacturing activities", "Only government activities", "Only retail activities"], a: 0},
+                {q: "The primary sector involves", o: ["Direct extraction of natural resources", "Processing raw materials into goods", "Provision of services", "Selling goods in stores"], a: 0},
+                {q: "Tertiary sector is also known as", o: ["Service sector", "Agriculture sector", "Manufacturing sector", "Construction sector"], a: 0},
+                {q: "Four Pillar Industries in Hong Kong include", o: ["Financial Services, Trading and logistics, Tourism, Producer and professional services", "(1) and (2) only", "(1), (2) and (3)", "(2), (3) and (4)"], a: 0},
+                {q: "GDP measures", o: ["Total value of output produced in an economy", "Total government spending", "Total exports minus imports", "Total population"], a: 0},
+                {q: "Hong Kong maintains", o: ["No trade barriers (no tariff and quota)", "High tariff rates", "Import quotas", "Protectionist policies"], a: 0},
+                {q: "Hong Kong tax system is", o: ["Simple with low tax rate", "Complex with high rates", "Based on sales tax", "Progressive only"], a: 0},
+                {q: "Hong Kong lacks", o: ["Arable land and natural resources", "Financial services", "Trading companies", "Tourism industry"], a: 0},
+                {q: "Tertiary sector contributes about ___ of Hong Kong GDP", o: ["90%", "50%", "70%", "30%"], a: 0},
+                {q: "Hong Kong follows ___ policies", o: ["Small government, laissez-faire", "Protectionist policies", "Socialist policies", "Communist policies"], a: 0},
+                {q: "CEPA was signed in", o: ["2003", "1995", "2000", "1990"], a: 0},
+                {q: "Under CEPA, tariffs are not levied on goods originating in", o: ["Hong Kong exported to Mainland", "Mainland exported to Hong Kong", "Both directions equally", "Neither direction"], a: 0},
+                {q: "CEPA Trade in Services gives Hong Kong service suppliers", o: ["Preferential treatment when setting up business in Mainland", "Tax exemptions globally", "Free trade rights worldwide", "Government grants"], a: 0},
+                {q: "Hong Kong exports services to China such as", o: ["Financial and business services", "Agricultural services", "Mining services", "Manufacturing services"], a: 0},
+                {q: "WTO was set up in", o: ["1995", "1989", "2000", "1985"], a: 0},
+                {q: "The purpose of WTO is to", o: ["Promote free trade by reducing barriers", "Increase trade barriers", "Control product prices", "Regulate currencies"], a: 0},
+                {q: "WTO provides a forum for", o: ["Negotiations to reduce obstacles to trade", "Setting national tax rates", "Controlling exchange rates", "Regulating stock markets"], a: 0},
+                {q: "APEC was founded in", o: ["1989", "1995", "2000", "1990"], a: 0},
+                {q: "APEC's decisions are", o: ["Reached by consensus; voluntary basis", "Legally binding on all members", "Mandatory for compliance", "Set by majority vote only"], a: 0},
+                {q: "Which organization requires no treaty obligations?", o: ["APEC", "WTO", "UN", "EU"], a: 0},
+                {q: "When establishing a business, a businessman cares about", o: ["Lower production costs, Higher sales revenue, Lower investment risk", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Higher interest rate leads to", o: ["Higher cost of capital", "Lower production cost", "Higher sales revenue", "Lower profit tax"], a: 0},
+                {q: "Social factors include", o: ["Population size and structure, Taste and preference of customers, Religion of majority people", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Physical factors include", o: ["Natural resources possessed, Infrastructure and transport networks, Climate and air quality", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Higher political stability leads to", o: ["Less risky investment environment", "Higher business risk", "More government regulations", "Lower profits"], a: 0},
+                {q: "Legal factors include", o: ["Existence of sound legal system, Minimum wage Ordinance, Labor laws", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "A sole proprietorship has", o: ["Only one owner, The firm is not a legal entity, Owner bears unlimited liability", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "The profit tax rate for sole proprietorship is", o: ["15%", "16.5%", "17%", "7.5%"], a: 0},
+                {q: "Partnership has ___ or more owners", o: ["2", "3", "5", "10"], a: 0},
+                {q: "General partners bear", o: ["Unlimited liability", "Limited liability", "No liability", "Partial liability"], a: 0},
+                {q: "Limited partners' maximum loss is", o: ["Confined to the amount of their investment", "All their personal assets", "Half of their assets", "No limit"], a: 0},
+                {q: "A private limited company has shareholders ranging from", o: ["1 to 50", "1 to 100", "2 to 100", "No limit"], a: 0},
+                {q: "Shareholders of a private limited company bear", o: ["Limited liability", "Unlimited liability", "No liability", "Joint liability"], a: 0},
+                {q: "A private limited company is a", o: ["Legal entity", "Not a legal entity", "Government entity", "Non-profit organization"], a: 0},
+                {q: "Shares of a private limited company", o: ["Cannot be traded in stock market", "Can be freely traded", "Are listed on stock exchange", "Have no restrictions"], a: 0},
+                {q: "A public limited company has", o: ["No upper limit on number of shareholders", "Maximum 50 shareholders", "Maximum 100 shareholders", "Exactly 10 shareholders"], a: 0},
+                {q: "Public limited company shares are", o: ["Freely transferrable", "Restricted to existing shareholders", "Not transferable", "Only transferable with consent"], a: 0},
+                {q: "Which business ownership has longest business continuity?", o: ["Private/Public limited company", "Sole proprietorship", "Partnership", "All have same"], a: 0},
+                {q: "Which form needs to disclose financial accounts to the public?", o: ["Public limited company", "Private limited company", "Sole proprietorship", "Partnership"], a: 0},
+                {q: "Business ethics are", o: ["Principles, values and beliefs guiding business behavior", "Government laws only", "Tax regulations only", "Product standards only"], a: 0},
+                {q: "Social responsibility refers to", o: ["Responsibility of a firm to society and all its stakeholders", "Maximizing profits only", "Avoiding taxes", "Reducing employees"], a: 0},
+                {q: "Stakeholders of a firm include", o: ["Owners and shareholders, Employees and customers, Government and community", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Ways to enhance business ethics include", o: ["Emphasizing importance in recruitment, Compiling a code of ethics, Providing education and training", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Benefits of being socially responsible include", o: ["Better business reputation, Attract customers, Raise staff loyalty", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Global sourcing helps firms to", o: ["Reduce production cost of goods", "Increase prices", "Reduce quality", "Limit market reach"], a: 0},
+                {q: "Outsourcing helps firms to", o: ["Reduce cost by moving to lower cost locations", "Increase workforce", "Reduce competition", "Increase quality"], a: 0},
+                {q: "Globalization increases", o: ["Competition for local firms", "Market monopoly", "Government control", "Trade barriers"], a: 0},
+                {q: "Nominal partner", o: ["Does not invest and cannot participate in management", "Is a real owner", "Has unlimited liability", "Can make decisions"], a: 0},
+                {q: "Public limited company profit tax rate is", o: ["16.5%", "15%", "17%", "10%"], a: 0},
+                {q: "Division of work means", o: ["Breaking down production into different tasks", "Hiring more workers", "Increasing salaries", "Reducing hours"], a: 0},
+                {q: "Unity of command means", o: ["Each worker takes orders from only one superior", "All workers do the same job", "One worker supervises all", "Workers choose tasks"], a: 0}
             ],
-            accounting: [
-                {
-                    q: "What is the definition of an asset?",
-                    options: ["A. Amount owed to others", "B. Economic resource with future benefits", "C. Sales revenue", "D. Operating expenses"],
-                    answer: 1
-                },
-                {
-                    q: "'For every debit there is a credit' describes which principle?",
-                    options: ["A. Historical cost principle", "B. Matching principle", "C. Double entry system", "D. Accrual basis"],
-                    answer: 2
-                },
-                {
-                    q: "What is the main purpose of a bank reconciliation statement?",
-                    options: ["A. Prepare financial statements", "B. Check differences between bank and company records", "C. Calculate interest", "D. Determine receivables"],
-                    answer: 1
-                },
-                {
-                    q: "Provision for bad debts is what type of adjustment?",
-                    options: ["A. Accrued income", "B. Deferred income", "C. Bad debts provision", "D. Depreciation"],
-                    answer: 2
-                },
-                {
-                    q: "Which is NOT a characteristic of a limited company?",
-                    options: ["A. Separate legal entity", "B. Unlimited liability", "C. Transferable shares", "D. Perpetual existence"],
-                    answer: 1
-                },
-                {
-                    q: "What is the formula for gross profit margin?",
-                    options: ["A. (Gross profit / Cost of sales) x 100%", "B. (Gross profit / Sales) x 100%", "C. (Net profit / Sales) x 100%", "D. (Gross profit / Expenses) x 100%"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT part of current ratio calculation?",
-                    options: ["A. Bank deposits", "B. Accounts receivable", "C. Long-term liabilities", "D. Inventory"],
-                    answer: 2
-                },
-                {
-                    q: "What is the best method to handle incomplete records?",
-                    options: ["A. Bank overdraft", "B. Prepare full financial statements", "C. Bank reconciliation", "D. Gross profit analysis"],
-                    answer: 1
-                },
-                {
-                    q: "What is the main purpose of cost accounting?",
-                    options: ["A. Prepare external reports", "B. Provide internal management information", "C. Calculate tax", "D. Process payroll"],
-                    answer: 1
-                },
-                {
-                    q: "When correcting an error where revenue was wrongly debited, what should be done?",
-                    options: ["A. Same account opposite entry", "B. Make new entry", "C. Simply cross out", "D. Write off"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT part of a journal entry format?",
-                    options: ["A. Date", "B. Account title", "C. Amount", "D. Weather"],
-                    answer: 3
-                },
-                {
-                    q: "Which is NOT a type of ledger account?",
-                    options: ["A. Asset", "B. Liability", "C. Weather", "D. Expense"],
-                    answer: 2
-                },
-                {
-                    q: "What is the main use of a trial balance?",
-                    options: ["A. Check if debits equal credits", "B. Prepare balance sheet", "C. Calculate tax", "D. Determine dividends"],
-                    answer: 0
-                },
-                {
-                    q: "In accounting, the 'debit' side represents increase in:",
-                    options: ["A. Assets and expenses", "B. Assets and revenue", "C. Liabilities and revenue", "D. All accounts"],
-                    answer: 0
-                },
-                {
-                    q: "The provision for bad debts is also known as:",
-                    options: ["A. Bad Debt Reserve", "B. Doubtful Debt Reserve", "C. Bad Debts Provision", "D. Allowance for Bad Debts"],
-                    answer: 2
-                },
-                {
-                    q: "Depreciation is what type of account?",
-                    options: ["A. Asset", "B. Liability", "C. Expense", "D. Revenue"],
-                    answer: 2
-                },
-                {
-                    q: "Which is NOT a tangible fixed asset?",
-                    options: ["A. Office building", "B. Machine", "C. Computer software", "D. Delivery vehicle"],
-                    answer: 2
-                },
-                {
-                    q: "What are 'outstanding checks' in bank reconciliation?",
-                    options: ["A. Checks cleared by bank", "B. Checks issued but not cleared", "C. Checks from bank", "D. Expired checks"],
-                    answer: 1
-                },
-                {
-                    q: "What is the main principle for profit distribution in a partnership?",
-                    options: ["A. Equal split", "B. As per partnership agreement", "C. By capital contribution", "D. By working hours"],
-                    answer: 1
-                },
-                {
-                    q: "Issuing shares in a limited company increases which account?",
-                    options: ["A. Bank deposits", "B. Share capital", "C. Retained earnings", "D. Accounts payable"],
-                    answer: 1
-                },
-                {
-                    q: "What are 'treasury shares'?",
-                    options: ["A. Company's product inventory", "B. Company's own shares held", "C. Office supplies", "D. Non-existent account"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT an element of the Balance Sheet?",
-                    options: ["A. Assets", "B. Liabilities", "C. Owner's equity", "D. Sales"],
-                    answer: 3
-                },
-                {
-                    q: "To calculate capital turnover ratio, you need:",
-                    options: ["A. Sales and total assets", "B. Net profit and assets", "C. Liabilities and assets", "D. Inventory and cost of sales"],
-                    answer: 0
-                },
-                {
-                    q: "Which is NOT a solvency ratio?",
-                    options: ["A. Current ratio", "B. Quick ratio", "C. Inventory turnover", "D. Asset turnover"],
-                    answer: 3
-                },
-                {
-                    q: "In cost accounting, a 'cost center' is:",
-                    options: ["A. Product", "B. Department or production line", "C. Customer", "D. Supplier"],
-                    answer: 1
-                }
+            im: [
+                {q: "Management is the process to accomplish goals through", o: ["Planning, Organizing, Leading, Controlling", "(1) only", "(1) and (2) only", "(2), (3) and (4)"], a: 0},
+                {q: "The importance of management includes", o: ["Enhance efficiency use of resources, Help staff achieve goals effectively", "(1) only", "(2) only", "Neither"], a: 0},
+                {q: "Efficiency means", o: ["Doing the thing right", "Doing the right thing", "Making maximum profit", "Reducing all costs"], a: 0},
+                {q: "Effectiveness means", o: ["Doing the right thing to achieve goals", "Working fast", "Following rules", "Minimizing costs"], a: 0},
+                {q: "Planning is", o: ["Deciding in advance what to do and how to do", "Directing employees", "Controlling expenses", "Organizing resources"], a: 0},
+                {q: "SMART goals include", o: ["Specific and Measurable, Attainable and Relevant, Time-based", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Process of planning includes", o: ["Identify company's goals, Figure out alternatives, Evaluate and decide", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Benefits of setting goals include", o: ["Provide clear directions, Help control progress, Monitor performance", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Top management determines", o: ["The company's overall goals and direction", "Daily operations", "Customer complaints", "Worker schedules"], a: 0},
+                {q: "Middle management", o: ["Acts as bridge between top and front-line", "Makes strategic decisions", "Handles customer complaints", "Supervises workers directly"], a: 0},
+                {q: "Front-line managers are responsible for", o: ["Daily operation of the business", "Strategic decisions", "Company policies", "Overall direction"], a: 0},
+                {q: "Flat organizational structure has", o: ["Fewer levels of management, Wider span of control, Shorter decision-making process", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Tall organizational structure has", o: ["More levels and narrower span of control", "Fewer levels", "Wider span of control", "Faster decision making"], a: 0},
+                {q: "Span of control refers to", o: ["Number of subordinates reporting to a manager", "Number of managers", "Level of hierarchy", "Budget size"], a: 0},
+                {q: "Departmentalization by geographical location is used by", o: ["Multinational corporations", "Small local stores", "Family businesses", "Single-product companies"], a: 0},
+                {q: "Leading refers to", o: ["Guiding, directing, and motivating people", "Allocating work", "Setting standards", "Evaluating performance"], a: 0},
+                {q: "Autocratic leadership", o: ["Leaders make almost all decisions, Little input from group members, Work is highly structured", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Democratic leadership", o: ["Leaders invite input from employees, Staff are given information, Majority vote in decisions", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Laissez-faire leadership leads to", o: ["Lowest productivity", "Highest productivity", "Moderate productivity", "No effect on productivity"], a: 0},
+                {q: "Autocratic leadership is suitable when", o: ["Subordinates are inexperienced, Need to make quick decisions, Subordinates do routine tasks", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Controlling is", o: ["Monitoring activities to ensure they are done as planned", "Hiring new employees", "Setting goals", "Organizing resources"], a: 0},
+                {q: "Process of controlling includes", o: ["Setting performance standards, Measuring actual performance, Taking corrective actions", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Performance standards are used to", o: ["Evaluate a worker's performance", "Set salaries", "Hire employees", "Design products"], a: 0},
+                {q: "Corrective actions are taken when", o: ["Actual performance falls outside acceptable range", "Everything is going well", "Employees are satisfied", "Sales are high"], a: 0},
+                {q: "Division of work increases", o: ["Workers' productivity", "Production costs", "Management layers", "Company debt"], a: 0},
+                {q: "Unity of command means", o: ["Each worker takes orders from only one superior", "All workers do the same job", "One worker supervises all", "Workers choose tasks"], a: 0},
+                {q: "Unity of direction means", o: ["Employees on same project have same goal", "Only one manager in company", "Single product line only", "One department"], a: 0},
+                {q: "Delegation is effective when", o: ["Authority delegated in line with responsibility, Delegating to capable subordinates, Providing sufficient resources", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Barrier to delegation includes", o: ["Supervisors lack confidence on subordinates", "Managers have too much authority", "Employees want more responsibility", "Resources are plenty"], a: 0},
+                {q: "Human resources management tasks include", o: ["Recruit and select staff, Provide training, Conduct performance appraisal", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Finance management is responsible for", o: ["Develop financial plans and budgets, Monitor cash inflow and outflow, Assess investment projects", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Operations management involves", o: ["Plan for production capacity, Design production process, Manage inventory", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Marketing management includes", o: ["Identify market opportunities, Determine market position, Select target market", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "The 4P model in marketing includes", o: ["Product, Price, Place, Promotion", "(1) and (2) only", "(1), (2) and (3)", "(2), (3) and (4)"], a: 0},
+                {q: "Information management is", o: ["Not equal to ICT only", "Equal to ICT", "Only for IT companies", "Not important"], a: 0},
+                {q: "Risk management strategies include", o: ["Risk avoidance, Risk assumption, Risk reduction, Risk transfer", "(1) and (2) only", "(1), (2) and (3)", "(2), (3) and (4)"], a: 0},
+                {q: "Risk avoidance means", o: ["Complete elimination of the risk of loss", "Bearing the risk", "Reducing the risk", "Transferring the risk"], a: 0},
+                {q: "SMEs in Hong Kong (manufacturing) employ", o: ["Fewer than 100 persons", "More than 500 persons", "Exactly 100 persons", "More than 200 persons"], a: 0},
+                {q: "SMEs in Hong Kong (non-manufacturing) employ", o: ["Fewer than 50 persons", "Fewer than 100 persons", "More than 100 persons", "Exactly 50 persons"], a: 0},
+                {q: "SMEs are usually managed by", o: ["Owners and family members", "Professional managers", "Government", "Stockholders"], a: 0},
+                {q: "SMEs usually have", o: ["Limited capital and resources", "Unlimited resources", "Large production scale", "Professional managers"], a: 0},
+                {q: "MNCs are usually managed by", o: ["Professional managers", "Owners directly", "Government", "Employees"], a: 0},
+                {q: "Entrepreneurs are people who", o: ["Take risks to start a business for profits", "Work for large companies", "Avoid business activities", "Only invest in stocks"], a: 0},
+                {q: "Importance of entrepreneurship includes", o: ["Brings innovative products, Promotes economic growth, Creates competition", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "SMEs contribute to Hong Kong by", o: ["Providing unique products, Creating employment, Introducing new products", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Pros of flat structure include", o: ["Improve communication, Faster decision making, Increase flexibility", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Factors affecting leadership style include", o: ["Nature of task, Time available, Workers' ability", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "A specific goal should avoid", o: ["Using general terms", "Using numbers", "Using clear time frame", "Using measurable criteria"], a: 0},
+                {q: "Measuring actual performance requires", o: ["Collecting information in numbers", "Writing reports only", "Verbal discussions only", "Employee surveys only"], a: 0}
             ],
-            business: [
-                {
-                    q: "Which is NOT a basic function of management?",
-                    options: ["A. Planning", "B. Organizing", "C. Controlling", "D. Marketing"],
-                    answer: 3
-                },
-                {
-                    q: "In SWOT analysis, 'T' stands for:",
-                    options: ["A. Threats", "B. Targets", "C. Tasks", "D. Time"],
-                    answer: 0
-                },
-                {
-                    q: "Which is NOT a valid management hierarchy principle?",
-                    options: ["A. Span of control", "B. Unity of command", "C. More people is better", "D. Delegation principle"],
-                    answer: 2
-                },
-                {
-                    q: "Which is an essential skill for a leader?",
-                    options: ["A. Technical skills only", "B. Human skills", "C. Command subordinates", "D. Do all work personally"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT a characteristic of Management by Objectives (MBO)?",
-                    options: ["A. Set objectives", "B. Subordinates set their own", "C. Regular review", "D. Linked to compensation"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT a valid business communication principle?",
-                    options: ["A. Clarity", "B. Completeness", "C. Use written only", "D. Timeliness"],
-                    answer: 2
-                },
-                {
-                    q: "Human Resource Management does NOT include:",
-                    options: ["A. Recruitment", "B. Training", "C. Production management", "D. Appraisal"],
-                    answer: 2
-                },
-                {
-                    q: "Which is NOT an element of an effective team?",
-                    options: ["A. Shared goals", "B. Clear roles", "C. Intense competition", "D. Effective communication"],
-                    answer: 2
-                },
-                {
-                    q: "The biggest resistance to change management usually comes from:",
-                    options: ["A. Customers", "B. Management", "C. Employees", "D. Suppliers"],
-                    answer: 2
-                },
-                {
-                    q: "Which is NOT an element of the Marketing Mix (4P)?",
-                    options: ["A. Product", "B. Price", "C. Place", "D. Profit"],
-                    answer: 3
-                },
-                {
-                    q: "Which is NOT an element of PEST analysis?",
-                    options: ["A. Political", "B. Economic", "C. Weather", "D. Technological"],
-                    answer: 2
-                },
-                {
-                    q: "Porter's Five Forces does NOT include:",
-                    options: ["A. Supplier power", "B. Buyer power", "C. Number of employees", "D. Threat of substitutes"],
-                    answer: 2
-                },
-                {
-                    q: "Which is NOT a valid performance appraisal criterion?",
-                    options: ["A. Specific", "B. Measurable", "C. Subjective随意", "D. Time-bound"],
-                    answer: 2
-                },
-                {
-                    q: "What is the best definition of delegation?",
-                    options: ["A. Give up power", "B. Assign authority and responsibility to subordinates", "C. Just give orders", "D. Do all work yourself"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT a type of organizational structure?",
-                    options: ["A. Functional", "B. Product", "C. Time-based", "D. Matrix"],
-                    answer: 2
-                },
-                {
-                    q: "Which is NOT a purpose of building a brand?",
-                    options: ["A. Increase awareness", "B. Build customer loyalty", "C. Increase price", "D. Reduce product quality"],
-                    answer: 3
-                },
-                {
-                    q: "Porter's Competitive Strategy does NOT include:",
-                    options: ["A. Cost leadership", "B. Differentiation", "C. Focus", "D. Random"],
-                    answer: 3
-                },
-                {
-                    q: "Which is NOT a good negotiation technique?",
-                    options: ["A. Understand needs", "B. Find common ground", "C. Never give in", "D. Prepare alternatives"],
-                    answer: 2
-                },
-                {
-                    q: "Time management does NOT include:",
-                    options: ["A. Set priorities", "B. Avoid procrastination", "C. Extend working hours", "D. Use tools"],
-                    answer: 2
-                },
-                {
-                    q: "Which is NOT a characteristic of an effective meeting?",
-                    options: ["A. Clear agenda", "B. Time control", "C. Anyone speaks randomly", "D. Action items"],
-                    answer: 2
-                },
-                {
-                    q: "What is the core of entrepreneurship?",
-                    options: ["A. Avoid risk", "B. Innovate and take risks", "C. Only pursue stability", "D. Avoid change"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT a factor in pricing decisions?",
-                    options: ["A. Cost", "B. Competitors", "C. Customer ability", "D. Weather"],
-                    answer: 3
-                },
-                {
-                    q: "What is the purpose of CRM (Customer Relationship Management)?",
-                    options: ["A. Reduce customers", "B. Build and maintain customer relationships", "C. Handle complaints only", "D. Increase prices"],
-                    answer: 1
-                },
-                {
-                    q: "Which is NOT a quality of an effective leader?",
-                    options: ["A. Integrity", "B. Decisiveness", "C. Selfishness", "D. Motivation"],
-                    answer: 2
-                },
-                {
-                    q: "What does 'Span of Control' mean?",
-                    options: ["A. Maximum staff number", "B. Number of direct subordinates per manager", "C. Department size", "D. Company size"],
-                    answer: 1
-                }
+            pfm: [
+                {q: "Time value of money means", o: ["A dollar received today is worth more than future", "Money loses value every year", "Interest rates are always high", "Inflation is good for savers"], a: 0},
+                {q: "Future Value (FV) formula is", o: ["PV × (1 + r)^n", "FV / (1 + r)^n", "PV × r × n", "PV / (1 + r)"], a: 0},
+                {q: "Present Value (PV) formula is", o: ["FV / (1 + r)^n", "PV × (1 + r)^n", "FV × r × n", "PV / r"], a: 0},
+                {q: "Compounding means", o: ["Interest is reinvested to earn further return", "Principal is decreased", "Only interest is paid", "Money is withdrawn"], a: 0},
+                {q: "Discounting is the process of", o: ["Finding present value of future cash flow", "Finding future value", "Calculating interest only", "Tax calculation"], a: 0},
+                {q: "If compounding frequency is higher, effective rate is", o: ["Higher", "Lower", "Same", "Zero"], a: 0},
+                {q: "The more frequently interest is compounded, the", o: ["Larger the sum received at the end", "Smaller the sum received", "Same sum regardless", "Lower the interest rate"], a: 0},
+                {q: "NPV stands for", o: ["Net Present Value", "New Present Value", "Net Profit Value", "Normal Present Value"], a: 0},
+                {q: "NPV =", o: ["PV of future cash inflows - Initial outflow", "FV - PV", "Total revenue - Total cost", "Interest - Principal"], a: 0},
+                {q: "If NPV is positive, the firm should", o: ["Buy the machine (favorable investment)", "Not buy the machine", "Sell the machine", "Do nothing"], a: 0},
+                {q: "If NPV is negative, the firm should", o: ["Not buy the machine (unfavorable)", "Buy the machine", "Borrow more money", "Hire more workers"], a: 0},
+                {q: "If NPV equals zero, the firm is", o: ["Indifferent about buying or not", "Should definitely buy", "Should definitely not buy", "Profitable"], a: 0},
+                {q: "Nominal interest rate is", o: ["Rate stated on financial instruments", "Actual interest received", "Effective rate of return", "Inflation rate"], a: 0},
+                {q: "Effective interest rate reflects", o: ["Effect of frequency of compounding", "Nominal rate only", "Bank fees", "Tax charges"], a: 0},
+                {q: "If interest is compounded quarterly, effective rate is", o: ["Higher than annual compounding", "Lower than annual compounding", "Same as annual compounding", "Zero"], a: 0},
+                {q: "Consumer credit is", o: ["Arrangement to receive goods/services first and pay later", "Cash payment only", "Savings account", "Investment product"], a: 0},
+                {q: "Credit cards have", o: ["A credit limit set, Minimum payment requirement, Interest charged on unpaid balance", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Credit record in Hong Kong is stored in", o: ["TransUnion Limited", "Banks only", "Government only", "Employers"], a: 0},
+                {q: "If minimum payment is not made by due date, interest is charged on", o: ["Any unpaid balances after the due date", "Only the minimum amount", "Total credit limit", "Annual fee"], a: 0},
+                {q: "Ways to improve credit score include", o: ["Make loan repayments on time, Limit loan applications, Keep outstanding debt low", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Return on investment includes", o: ["Periodic income (dividend, interest), Capital gain when selling at higher price", "(1) only", "(2) only", "(1) and (2)"], a: 2},
+                {q: "Risk is", o: ["Uncertainty of outcome", "Certain return", "Guaranteed profit", "Zero loss"], a: 0},
+                {q: "Most people are", o: ["Risk averse", "Risk loving", "Risk neutral", "Risk indifferent"], a: 0},
+                {q: "Firm-specific risk is also called", o: ["Unsystematic risk", "Market risk", "Systematic risk", "Non-diversifiable risk"], a: 0},
+                {q: "Market risk is also called", o: ["Systematic risk", "Unsystematic risk", "Firm-specific risk", "Diversifiable risk"], a: 0},
+                {q: "Higher risk investments should bring", o: ["Higher expected return", "Lower expected return", "Same return", "No return"], a: 0},
+                {q: "Which investment has highest risk and highest return?", o: ["Stocks/Shares", "Bonds", "Deposits", "Savings accounts"], a: 0},
+                {q: "Which investment has lowest risk and lowest return?", o: ["Savings deposits", "Stocks", "Bonds", "Mutual funds"], a: 0},
+                {q: "Ordinary shareholders have", o: ["Voting rights", "Fixed dividend", "Guaranteed return", "Priority in liquidation"], a: 0},
+                {q: "Preference shareholders receive", o: ["Fixed dividend", "Variable dividend", "No dividend", "Capital gain only"], a: 0},
+                {q: "Personal financial planning is a ___ process", o: ["Comprehensive", "Simple", "One-time", "Annual"], a: 0},
+                {q: "Areas of financial planning include", o: ["Consumption planning, Insurance planning, Investment planning, Retirement planning", "(1) only", "(1), (2) and (3)", "(2), (3) and (4)"], a: 0},
+                {q: "Life cycle stages include", o: ["Young single, Just married, Married with children, Pre-retirement", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "MPF was launched in", o: ["December 2000", "January 2000", "December 1999", "January 2001"], a: 0},
+                {q: "MPF mandatory contribution for employees earning $30,000+ is", o: ["$1,500", "$355", "$0", "$700"], a: 0},
+                {q: "MPF benefits can be withdrawn at age", o: ["65", "60", "55", "70"], a: 0},
+                {q: "Early withdrawal of MPF can be made for", o: ["Early retirement at age 60, Permanent departure from Hong Kong, Total incapacity", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "MPF employees can", o: ["Choose MPF funds, Change funds once a year, Bear investment risk", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "MPF employees aged 18 to 65 and employed for ___ days must join", o: ["60", "30", "90", "120"], a: 0},
+                {q: "MPF voluntary contributions are", o: ["Not tax deductible", "Tax deductible", "Required", "Only for employers"], a: 0},
+                {q: "Who chooses the MPF trustee?", o: ["Employer", "Employee", "Government", "Insurance company"], a: 0},
+                {q: "Hang Seng Index is a", o: ["Stock market index", "Bond market index", "Commodity index", "Currency index"], a: 0},
+                {q: "Blue chip stocks are", o: ["Stocks of well-established companies", "New startup companies", "Government bonds", "Foreign stocks"], a: 0},
+                {q: "Factors affecting share prices include", o: ["Company performance, Economic conditions, Market sentiment", "(1) only", "(1) and (2) only", "(2) and (3) only"], a: 0},
+                {q: "Ordinary shares represent", o: ["Ownership in a company", "A loan to a company", "A guarantee of returns", "A fixed deposit"], a: 0},
+                {q: "Bonds provide", o: ["Interest return and capital gain", "Only dividend", "Only voting rights", "Ownership"], a: 0},
+                {q: "Unsystematic risk can be reduced by", o: ["Diversification", "Higher leverage", "More debt", "Less investment"], a: 0},
+                {q: "Systematic risk cannot be reduced by", o: ["Diversification", "Asset allocation", "Portfolio diversification", "None of the above"], a: 0},
+                {q: "Effective rate formula is", o: ["(1 + r/m)^m - 1", "r × m", "r / m", "r + m"], a: 0},
+                {q: "Credit card operators include", o: ["Visa, MasterCard, American Express", "Only banks", "Only government", "Only retailers"], a: 0}
             ]
         };
-
-        let currentQuestions = [];
-        let currentIndex = 0;
-        let score = 0;
-        let answered = false;
-        let currentTopic = '';
-
-        function startQuiz(topic) {
-            currentTopic = topic;
-            // Update active button
-            document.querySelectorAll('.topic-select').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-
-            // Load questions
-            currentQuestions = [...quizData[topic]];
-            currentIndex = 0;
-            score = 0;
-            answered = false;
-
-            // Shuffle questions
-            currentQuestions.sort(() => Math.random() - 0.5);
-
-            showQuestion();
+        function go(s) {
+            subj = s;
+            var allQ = s === 'all' ? data.be.concat(data.im, data.pfm) : data[s];
+            qs = allQ.slice(0, s === 'all' ? 72 : 24);
+            qs.sort(function() { return Math.random() - 0.5; });
+            i = 0;
+            ans = new Array(qs.length).fill(null);
+            var badge = s === 'be' ? 'Business Environment' : s === 'im' ? 'Introduction to Management' : s === 'pfm' ? 'Personal Financial Management' : 'All Subjects';
+            var badgeClass = s === 'be' ? 'badge-be' : s === 'im' ? 'badge-im' : s === 'pfm' ? 'badge-pfm' : 'badge-be';
+            document.getElementById('badge').innerText = badge;
+            document.getElementById('badge').className = 'badge ' + badgeClass;
+            document.getElementById('t').innerText = qs.length;
+            show();
+            document.getElementById('home').className = 'hidden';
+            document.getElementById('exam').className = 'card';
+            document.getElementById('result').className = 'hidden';
         }
-
-        function showQuestion() {
-            if (currentIndex >= currentQuestions.length) {
-                showResult();
-                return;
+        function show() {
+            document.getElementById('n').innerText = i + 1;
+            document.getElementById('q').innerText = qs[i].q;
+            var h = '';
+            qs[i].o.forEach(function(o, j) {
+                var cls = 'opt';
+                if (ans[i] !== null) {
+                    if (j === qs[i].a) cls += ' correct';
+                    else if (j === ans[i]) cls += ' wrong';
+                }
+                h += '<div class="' + cls + '" onclick="' + (ans[i] === null ? 'pick(' + j + ')' : '') + '">' + String.fromCharCode(65+j) + '. ' + o + '</div>';
+            });
+            document.getElementById('opts').innerHTML = h;
+            if (ans[i] !== null) {
+                var fb = ans[i] === qs[i].a ? '<div class="feedback correct">✓ Correct!</div>' : '<div class="feedback wrong">✗ Wrong! Answer: ' + String.fromCharCode(65 + qs[i].a) + '</div>';
+                document.getElementById('opts').insertAdjacentHTML('afterend', fb);
+                var btn = i >= qs.length - 1 ? '<button class="btn" onclick="showResult()">Submit</button>' : '<button class="btn" onclick="nextQ()">Next →</button>';
+                document.getElementById('opts').insertAdjacentHTML('afterend', '<div class="btn-group" style="margin-top:15px">' + btn + '</div>');
             }
-
-            const q = currentQuestions[currentIndex];
-            const letters = ['A', 'B', 'C', 'D'];
-
-            let html = `<div class="quiz-question">
-                <h3><span class="q-num">Q${currentIndex + 1}</span>${q.q}</h3>
-                <div class="options">`;
-
-            q.options.forEach((opt, i) => {
-                html += `<div class="option" onclick="selectOption(${i})" data-index="${i}">
-                    <span class="opt-letter">${letters[i]}</span>
-                    <span>${opt}</span>
-                </div>`;
-            });
-
-            html += `</div></div>`;
-            html += `<div class="quiz-result" id="questionResult" style="display:none;">
-                <h2 id="resultText"></h2>
-                <button class="btn-restart" onclick="nextQuestion()">Next Question</button>
-            </div>`;
-
-            document.getElementById('quizContent').innerHTML = html;
-            answered = false;
-
-            // Update progress
-            document.getElementById('progressFill').style.width = ((currentIndex) / currentQuestions.length * 100) + '%';
         }
-
-        function selectOption(index) {
-            if (answered) return;
-            answered = true;
-
-            const q = currentQuestions[currentIndex];
-            const options = document.querySelectorAll('.option');
-
-            options.forEach((opt, i) => {
-                opt.classList.remove('selected');
-                if (i === index) {
-                    opt.classList.add('selected');
-                }
-                if (i === q.answer) {
-                    opt.classList.add('correct');
-                }
-                if (i === index && index !== q.answer) {
-                    opt.classList.add('wrong');
-                }
-            });
-
-            if (index === q.answer) {
-                score++;
-            }
-
-            // Show result
-            document.getElementById('questionResult').style.display = 'block';
-            document.getElementById('resultText').textContent = index === q.answer ? 'Correct!' : 'Wrong! Correct Answer: ' + q.options[q.answer];
-
-            // Update progress
-            document.getElementById('progressFill').style.width = ((currentIndex + 1) / currentQuestions.length * 100) + '%';
-        }
-
-        function nextQuestion() {
-            currentIndex++;
-            showQuestion();
-        }
-
+        function pick(j) { ans[i] = j; show(); }
+        function nextQ() { i++; if (i >= qs.length) showResult(); else show(); }
         function showResult() {
-            const percentage = Math.round((score / currentQuestions.length) * 100);
-            let grade = percentage >= 70 ? 'Excellent!' : percentage >= 50 ? 'Passed!' : 'Keep Trying!';
-
-            document.getElementById('quizContent').innerHTML = `
-                <div class="quiz-result">
-                    <h2>Quiz Complete!</h2>
-                    <div class="score">${score} / ${currentQuestions.length}</div>
-                    <p>${grade}</p>
-                    <p>Score: ${percentage}%</p>
-                    <button class="btn-restart" onclick="startQuiz(currentTopic)">Try Again</button>
-                </div>
-            `;
-
-            document.getElementById('progressFill').style.width = '100%';
+            var c = 0;
+            qs.forEach(function(q, j) { if (ans[j] === q.a) c++; });
+            var p = Math.round(c / qs.length * 100);
+            document.getElementById('s').innerText = p + '%';
+            document.getElementById('d').innerText = c + ' out of ' + qs.length + ' correct';
+            var badge = subj === 'be' ? 'Business Environment' : subj === 'im' ? 'Introduction to Management' : subj === 'pfm' ? 'Personal Financial Management' : 'All Subjects';
+            var badgeClass = subj === 'be' ? 'badge-be' : subj === 'im' ? 'badge-im' : subj === 'pfm' ? 'badge-pfm' : 'badge-be';
+            document.getElementById('badge2').innerText = badge;
+            document.getElementById('badge2').className = 'badge ' + badgeClass;
+            document.getElementById('exam').className = 'hidden';
+            document.getElementById('result').className = 'card';
         }
-
-        function showTab(tabId) {
-            // Hide all tab contents
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.remove('active');
-            });
-            // Deactivate all tab buttons
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            // Show selected tab content
-            document.getElementById(tabId).classList.add('active');
-            // Activate the clicked button
-            event.target.classList.add('active');
-        }
+        function home() { document.getElementById('exam').className = 'hidden'; document.getElementById('result').className = 'hidden'; document.getElementById('home').className = 'card'; }
+        function retry() { go(subj); }
     </script>
 </body>
 </html>
